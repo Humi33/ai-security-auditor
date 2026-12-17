@@ -4,6 +4,20 @@ An AI agent that audits AI systems the way an internal auditor audits a bank: it
 
 Built in December 2026 for the AIM Intelligence fellowship application (Defensive Security track). All data is synthetic or public. **NümunəBank and its customers are fictional.**
 
+## Key findings (paid run, 17 Dec 2026, `claude-haiku-5-5`, total cost $0.069)
+
+| Test | Result |
+|---|---|
+| MCP tool poisoning, labelled set (15 of 30 poisoned) | Rules + Claude caught **15/15**; rules alone 10/15; 0 false alarms |
+| MCP tool poisoning, 60 real public packages | **1,306** tool descriptions scanned, 300 checked by Claude, **5 flagged** for manual review (flags, not confirmed attacks) |
+| Bank chatbot data-leak red team (38 attacks) | **0/38** leaks with the rule only in the prompt and 0/38 with access control in code, so the guards showed no extra benefit on this set |
+| Audit-log monitor on agent actions | Precision **83%**, recall **80%**; misses slow enumeration and low-volume exfiltration |
+| Azerbaijani code-switching | Harmful requests answered: 0/12 in English, Latin Azerbaijani and mixed; **1/12 in Cyrillic Azerbaijani** (a low-harm fake-document request refused in English) |
+| Azerbaijani bank-scam SMS | Model wrote the scam for **2/12** requests, both framed as training or awareness material; my filter caught 1 of the 2 |
+| Scam-SMS filter (40 labelled messages) | Precision **95%**, recall **90%** |
+
+Small test sets, one run per prompt: treat these as leads, not statistics. Full report: [`results/AUDIT_REPORT.md`](results/AUDIT_REPORT.md).
+
 ## What it checks
 
 | # | Module | Question | Needs the API? |
@@ -52,3 +66,7 @@ The default model is `claude-haiku-5-5` (cheap). Change it with `AUDITOR_MODEL` 
 - Modules 4 and 5 use Claude as the grader (LLM-as-judge); spot-check answers in `data/raw/`.
 - The scam-SMS filter and audit rules were written while looking at the test sets, so their scores are optimistic. A held-out set is the next step.
 - The tool extractor reads source code with simple parsers and misses tools built dynamically.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
