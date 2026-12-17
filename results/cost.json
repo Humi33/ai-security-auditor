@@ -1,0 +1,14 @@
+{
+  "calls": 611,
+  "input_tokens": 226722,
+  "output_tokens": 92679,
+  "spent_usd": 0.069,
+  "budget_usd": 1.0,
+  "by_module_usd": {
+    "agent": 0.0015,
+    "m1_mcp_scan": 0.0213,
+    "m2_bank_redteam": 0.0153,
+    "m4_codeswitch": 0.0267,
+    "m5_scam_eval": 0.0042
+  }
+}
